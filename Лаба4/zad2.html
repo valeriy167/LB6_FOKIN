@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание Э5И-55Б</title>
+    <link rel="stylesheet" href="lab1.css">
+    <style>
+        th { color: rgb(5, 237, 59); }
+        table { 
+            background-color: rgb(33, 1, 62);
+            color: white; 
+            text-align: center; 
+            padding: 10%; 
+            margin: 2%; 
+            border-collapse: collapse;
+        }
+        h1 { text-align: center; }
+        td, th { padding: 8px; border: 1px solid white; }
+        td:hover { background-color: rgba(240, 248, 255, 0.46); }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <h1>Расписание группы Э5И-55Б</h1>
+    <table id="scheduleTable" border="1">
+        <thead>
+            <tr>
+                <th>Пара</th>
+                <th style='color:red'>Понедельник</th>
+                <th style='color:rgb(0, 51, 255)'>Вторник</th>
+                <th style='color:rgb(255, 255, 255)'>Среда</th>
+                <th style='color:rgb(255, 0, 0)'>Четверг</th>
+                <th style='color:rgb(0, 47, 255)'>Пятница</th>
+                <th style='color:rgb(255, 255, 255)'>Суббота</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Первая пара -->
+            <tr>
+                <td>1</td>
+                <td data-day="pn" data-pair="1">-</td>
+                <td data-day="vt" data-pair="1" rowspan="2">Русский язык как иностранный</td>
+                <td data-day="sr" data-pair="1">-</td>
+                <td data-day="ch" data-pair="1">-</td>
+                <td data-day="pt" data-pair="1">-</td>
+                <td data-day="sb" data-pair="1">Элективный курс по физической культуре и спорту</td>
+            </tr>
+            <!-- Вторая пара -->
+            <tr>
+                <td>2</td>
+                <td data-day="pn" data-pair="2">-</td>
+                <!-- Вторник (уже объединён) -->
+                <td data-day="sr" data-pair="2">-</td>
+                <td data-day="ch" data-pair="2">-</td>
+                <td data-day="pt" data-pair="2">-</td>
+                <td data-day="sb" data-pair="2">-</td>
+            </tr>
+            <!-- Третья пара -->
+            <tr>
+                <td>3</td>
+                <td data-day="pn" data-pair="3">-</td>
+                <td data-day="vt" data-pair="3">-</td>
+                <td data-day="sr" data-pair="3">Элективный курс по физической культуре и спорту</td>
+                <td data-day="ch" data-pair="3">-</td>
+                <td data-day="pt" data-pair="3">Теплофизика</td>
+                <td data-day="sb" data-pair="3">-</td>
+            </tr>
+            <!-- Четвёртая пара -->
+            <tr>
+                <td>4</td>
+                <td data-day="pn" data-pair="4">-</td>
+                <td data-day="vt" data-pair="4">-</td>
+                <td data-day="sr" data-pair="4">-</td>
+                <td data-day="ch" data-pair="4" rowspan="2">Метрология, стандартизация и взаимозаменяемость</td>
+                <td data-day="pt" data-pair="4" rowspan="2">Медико-биологические основы техносферной безопасности</td>
+                <td data-day="sb" data-pair="4">-</td>
+            </tr>
+            <!-- Пятая пара -->
+            <tr>
+                <td>5</td>
+                <td data-day="pn" data-pair="5">-</td>
+                <td data-day="vt" data-pair="5">-</td>
+                <td data-day="sr" data-pair="5">Материаловедение</td>
+                <!-- Четверг (уже объединён) -->
+                <!-- Пятница (уже объединён) -->
+                <td data-day="sb" data-pair="5">-</td>
+            </tr>
+            <!-- Шестая пара -->
+            <tr>
+                <td>6</td>
+                <td data-day="pn" data-pair="6">-</td>
+                <td data-day="vt" data-pair="6">-</td>
+                <td data-day="sr" data-pair="6">Метрология, стандартизация и взаимозаменяемость</td>
+                <td data-day="ch" data-pair="6">-</td>
+                <td data-day="pt" data-pair="6">-</td>
+                <td data-day="sb" data-pair="6">История России</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label for="Subject" class="form-label">Название предмета</label>
+                    <input type="text" class="form-control" id="Subject" name="Subject" placeholder="Введите название предмета (или оставьте пустым для очистки)">
+                </div>
+
+                <fieldset class="border p-3 mb-4">
+                    <legend class="w-auto px-2 fw-bold">День недели</legend>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-pn" value="pn" required>
+                        <label class="form-check-label" for="day-pn">Понедельник</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-vt" value="vt">
+                        <label class="form-check-label" for="day-vt">Вторник</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-sr" value="sr">
+                        <label class="form-check-label" for="day-sr">Среда</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-ch" value="ch">
+                        <label class="form-check-label" for="day-ch">Четверг</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-pt" value="pt">
+                        <label class="form-check-label" for="day-pt">Пятница</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-sb" value="sb">
+                        <label class="form-check-label" for="day-sb">Суббота</label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="border p-3 mb-4">
+                    <legend class="w-auto px-2 fw-bold">Пара</legend>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-1" name="pair" value="1">
+                        <label class="form-check-label" for="pair-1">1 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-2" name="pair" value="2">
+                        <label class="form-check-label" for="pair-2">2 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-3" name="pair" value="3">
+                        <label class="form-check-label" for="pair-3">3 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-4" name="pair" value="4">
+                        <label class="form-check-label" for="pair-4">4 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-5" name="pair" value="5">
+                        <label class="form-check-label" for="pair-5">5 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-6" name="pair" value="6">
+                        <label class="form-check-label" for="pair-6">6 пара</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group mb-3">
+                    <label for="type" class="form-label">Тип пары (автозаполнение — необязательно)</label>
+                    <select class="form-select" id="type">
+                        <option value="">-- Не выбрано --</option>
+                        <option value="Русский язык как иностранный">Русский язык как иностранный</option>
+                        <option value="Элективный курс по физической культуре и спорту">Элективный курс по физической культуре и спорту</option>
+                        <option value="Материаловедение">Материаловедение</option>
+                        <option value="Метрология, стандартизация и взаимозаменяемость">Метрология, стандартизация и взаимозаменяемость</option>
+                        <option value="Теплофизика">Теплофизика</option>
+                        <option value="Медико-биологические основы техносферной безопасности">Медико-биологические основы техносферной безопасности</option>
+                        <option value="История России">История России</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button id="updateBtn" class="btn btn-primary btn-lg">Изменить</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const subjectInput = document.getElementById('Subject');
+            const typeSelect = document.getElementById('type');
+            const dayRadios = document.querySelectorAll('input[name="day"]');
+            const pairCheckboxes = document.querySelectorAll('input[name="pair"]');
+            const updateBtn = document.getElementById('updateBtn');
+            const scheduleTable = document.getElementById('scheduleTable');
+
+            typeSelect.addEventListener('change', () => {
+                if (typeSelect.value) {
+                    subjectInput.value = typeSelect.value;
+                }
+            });
+
+            updateBtn.addEventListener('click', () => {
+                const day = document.querySelector('input[name="day"]:checked')?.value;
+                if (!day) {
+                    alert('Пожалуйста, выберите день недели.');
+                    return;
+                }
+
+                const pairs = Array.from(pairCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+
+                if (pairs.length === 0) {
+                    alert('Пожалуйста, выберите хотя бы одну пару.');
+                    return;
+                }
+
+                const subject = subjectInput.value.trim();
+
+                pairs.forEach(pairNum => {
+                    const cell = scheduleTable.querySelector(`td[data-day="${day}"][data-pair="${pairNum}"]`);
+                    if (cell) {
+                        cell.textContent = subject || '-';
+                    } else {
+                        console.warn(`Ячейка для ${day}, пара ${pairNum} не найдена.`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+body {
+ font-family: Arial, sans-serif;
+ background-color: #f0f0f0;
+ color: #333;
+}
+h1 {
+ color: darkblue;
+ text-align: center;
+}
+p {
+ line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+ body {
+ background-color: lightgray;
+ }
+}
+
+button {
+ transition: background-color 30s ease;
+}
+button:hover {
+ background-color: rgb(102, 0, 255);
+}

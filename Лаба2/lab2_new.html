@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание занятий</title>
+
+    <!-- Подключение Bootstrap 5 (исправленные ссылки!) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Собственные стили -->
+    <style>
+        th {
+            color: rgb(5, 237, 59);
+        }
+        table {
+            background-color: rgb(33, 1, 62);
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        td, th {
+            padding: 10px;
+        }
+
+        /* Стили для форм */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            font-weight: 600;
+        }
+        .btn {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Расписание -->
+    <table border="1" class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Пара</th>
+                <th style='color:red'>Понедельник</th>
+                <th style='color:rgb(0, 51, 255)'>Вторник</th>
+                <th style='color:white'>Среда</th>
+                <th style='color:rgb(255, 0, 0)'>Четверг</th>
+                <th style='color:rgb(0, 47, 255)'>Пятница</th>
+                <th style='color:white'>Суббота</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Первая пара -->
+            <tr>
+                <td>1</td>
+                <td>-</td>
+                <td rowspan="2">Русский язык как иностранный</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Элективный курс по физической культуре и спорту</td>
+            </tr>
+            <!-- Вторая пара -->
+            <tr>
+                <td>2</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <!-- Третья пара -->
+            <tr>
+                <td>3</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Элективный курс по физической культуре и спорту</td>
+                <td>-</td>
+                <td>Теплофизика</td>
+                <td>-</td>
+            </tr>
+            <!-- Четвёртая пара -->
+            <tr>
+                <td>4</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td rowspan="2">Метрология, стандартизация и взаимозаменяемость</td>
+                <td rowspan="2">Медико-биологические основы техносферной безопасности</td>
+                <td>-</td>
+            </tr>
+            <!-- Пятая пара -->
+            <tr>
+                <td>5</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Материаловедение</td>
+                <!-- <td>Метрология, стандартизация и взаимозаменяемость</td> -->
+                <!-- <td>Медико-биологические основы техносферной безопасности</td> -->
+                <td>-</td>
+            </tr>
+            <!-- Шестая пара -->
+            <tr>
+                <td>6</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Метрология, стандартизация и взаимозаменяемость</td>
+                <td>-</td>
+                <td>-</td>
+                <td>История России</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Форма редактирования -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Название предмета -->
+                <div class="form-group">
+                    <label for="Subject" class="form-label">Название предмета</label>
+                    <input type="text" class="form-control" id="Subject" name="Subject" placeholder="Введите название предмета">
+                </div>
+
+                <!-- День недели (радиокнопки) -->
+                <fieldset class="border p-3 mb-4">
+                    <legend class="w-auto px-2 fw-bold">День недели</legend>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-pn" value="pn">
+                        <label class="form-check-label" for="day-pn">Понедельник</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-vt" value="vt">
+                        <label class="form-check-label" for="day-vt">Вторник</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-sr" value="sr">
+                        <label class="form-check-label" for="day-sr">Среда</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-ch" value="ch">
+                        <label class="form-check-label" for="day-ch">Четверг</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-pt" value="pt">
+                        <label class="form-check-label" for="day-pt">Пятница</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="day" id="day-sb" value="sb">
+                        <label class="form-check-label" for="day-sb">Суббота</label>
+                    </div>
+                </fieldset>
+
+                <!-- Пара (чекбоксы) -->
+                <fieldset class="border p-3 mb-4">
+                    <legend class="w-auto px-2 fw-bold">Пара</legend>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-1" name="pair" value="1">
+                        <label class="form-check-label" for="pair-1">1 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-2" name="pair" value="2">
+                        <label class="form-check-label" for="pair-2">2 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-3" name="pair" value="3">
+                        <label class="form-check-label" for="pair-3">3 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-4" name="pair" value="4">
+                        <label class="form-check-label" for="pair-4">4 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-5" name="pair" value="5">
+                        <label class="form-check-label" for="pair-5">5 пара</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pair-6" name="pair" value="6">
+                        <label class="form-check-label" for="pair-6">6 пара</label>
+                    </div>
+                </fieldset>
+
+                <!-- Тип пары (селект) -->
+                <div class="form-group">
+                    <label for="type" class="form-label">Тип пары</label>
+                    <select class="form-select" id="type">
+                        <option value="">-- Выберите тип пары --</option>
+                        <option value="ru">Русский язык как иностранный</option>
+                        <option value="pe">Элективный курс по физической культуре и спорту</option>
+                        <option value="mv">Материаловедение</option>
+                        <option value="me">Метрология, стандартизация и взаимозаменяемость</option>
+                        <option value="tp">Теплофизика</option>
+                        <option value="mb">Медико-биологические основы техносферной безопасности</option>
+                        <option value="hs">История России</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button class="btn btn-primary btn-lg" type="button">Изменить</button>
+        </div>
+    </div>
+
+</body>
+</html>

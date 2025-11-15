@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React Практикум: 3 задания</title>
+    <style>
+      :root { --bg:#0b1020; --card:#111831; --text:#e9ecf1; --muted:#98a2b3; --accent:#3b82f6; --ok:#22c55e; --danger:#ef4444; }
+      *{box-sizing:border-box}
+      body{margin:0; font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:var(--text)}
+      .container{max-width:1100px; margin:40px auto; padding:0 20px}
+      .title{font-size:28px; font-weight:800; letter-spacing:.3px; margin-bottom:18px}
+      .grid{display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr))}
+      .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+      .card h2{margin:0 0 10px; font-size:20px}
+      .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+      .btn{appearance:none; border:1px solid rgba(255,255,255,.12); background:#1b2342; color:var(--text); padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+      .btn:disabled{opacity:.5; cursor:not-allowed}
+      .btn.primary{background:var(--accent); border-color:transparent}
+      .btn.danger{background:#2a2135; border-color:#3b2a44; color:#ffd7e1}
+      input, select{background:#0f1530; border:1px solid rgba(255,255,255,.12); color:var(--text); padding:10px 12px; border-radius:10px; outline:none; width:100%}
+      ul{list-style:none; padding:0; margin:0}
+      li{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.08)}
+      .muted{color:var(--muted)}
+      progress{width:100%; height:14px}
+      .counter{font-size:48px; font-weight:900}
+      .badge{display:inline-block; padding:4px 8px; border-radius:20px; background:#13325a; color:#a8d2ff; font-weight:700}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo, useRef } = React;
+
+      /* ================= ZADANIE 1 ================= */
+      function Task1(){
+        // Цель: отработать useState, обработчики событий и условное отображение.
+        // Что сделать:
+        // Кнопки +1, −1, Reset для значения count.
+        // −1 не должен опускать счётчик ниже 0 (кнопка блокируется при count === 0).
+        // Отображать «Молодец!» когда count кратен 10.
+        // (★ Дополнительно) Поддержать горячие клавиши: ArrowUp = +1, ArrowDown = −1.
+        // Критерии проверки:
+        // Состояние меняется мгновенно, кнопки корректно блокируются, сообщение о кратности показывается только при count % 10 === 0 и count > 0.
+        // Подсказки: useState, обработчики onClick, disabled={...}, тернарный оператор для условного текста.
+      }
+
+      /* ================= ZADANIE 2 ================= */
+      function Task2(){
+        //Цель: контролируемые поля ввода, списки, ключи, эффекты, localStorage.
+        //Что сделать:
+        //Поле ввода «Новая задача» и кнопка «Добавить». Enter тоже добавляет.
+        //Список задач: чекбокс «выполнено», текст, кнопка удаления.
+        //Фильтры: Все / Активные / Выполненные.
+        //Счётчик: «Всего: N | Выполнено: M».
+        //Данные должны сохраняться между перезагрузками через localStorage.
+        //Критерии проверки:
+        //После перезагрузки задачи сохраняются, фильтры работают, элементы списка имеют стабильные ключи.
+        //Подсказки: useEffect для синхронизации с localStorage, JSON.parse/stringify, event.key === 'Enter'.
+        
+      }
+
+      /* ================= ZADANIE 3 ================= */
+      const QUESTIONS = [
+        { q: 'Какой хук используют для локального состояния?', options: ['useList', 'useState', 'useReducerize', 'useContextOnly'], answer: 1 },
+        { q: 'Какой проп обязателен для элементов списка?', options: ['className', 'style', 'key', 'id'], answer: 2 },
+        { q: 'Где верно навешивать обработчик клика?', options: ['onclick', 'onClick', 'handleClick()', 'whenClick'], answer: 1 },
+        { q: 'Какой хук подходит для синхронизации с localStorage?', options: ['useId', 'useEffect', 'useMemo', 'useTransition'], answer: 1 },
+        { q: 'Как чаще всего рендерят список?', options: ['map()', 'forEach()', 'reduce()', 'filter()'], answer: 0 },
+      ];
+
+      function Task3(){
+        // Цель: многосоставное состояние, вычисляемые значения, условный рендеринг.
+        // Что сделать:
+        // Набор из 5 вопросов (варианты — радиокнопки). Можно взять вопросы из примера ниже или придумать свои.
+        // Кнопка Далее активна только если выбран ответ.
+        // Прогресс: «Вопрос X / 5», прогресс‑бар заполняется.
+        // Финальный экран: «Ваш результат: Y/5» и кнопка «Сыграть ещё раз».
+        // (Дополнительно) Таймер на каждый вопрос (например, 20 сек) — при истечении времени автоматически переходить далее.
+        // Критерии проверки:
+        // Нельзя «перепрыгнуть» без ответа, подсчёт баллов корректный, перезапуск сбрасывает состояние.
+        // Подсказки: массив вопросов, индексация текущего, выбранный вариант, вычисление результата в конце.
+      }
+
+      function App(){
+        return (
+          <div className="container">
+            <div className="title">React.js Практикум: 3 задания (всё в браузере)</div>
+            <div className="grid">
+              <Task1 />
+              <Task2 />
+              <Task3 />
+            <div className="card">            
+                <h2>в функции задания должен происходить рендер блока класса "card"</h2>
+                блоки задания
+            </div>
+           </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App/>);
+    </script>
+  </body>
+</html>

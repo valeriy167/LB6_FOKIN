@@ -1,0 +1,51 @@
+#rectangle{
+    /* padding-top: 10%;
+    padding-bottom: 10%;
+    padding-left: 20%;
+    padding-right: 20%; */
+    width:60%;
+    height:80%;
+    background:blue;
+    border-radius: 10px;    
+}
+
+#rectangle-zone{
+    padding-top: 10%;
+    padding-bottom: 10%;
+    padding-left: 20%;
+    padding-right: 20%;
+    /* width:100%; */
+    height: 30%;
+    justify-content: center;
+    display: flex;
+}
+
+#btnGreen{
+    background:rgb(39, 185, 88);
+    border-radius: 5px;
+    border-color:rgb(39, 185, 88);
+    color: white;
+}
+#btnRed{
+    background:rgb(255, 0, 0);
+    border-radius: 5px;
+    border-color:rgb(255, 0, 0);
+    color: white;
+}
+#btnRandom{
+    background:rgb(0, 0, 0);
+    border-radius: 5px;
+    border-color:rgb(0, 0, 0);
+    color: white;
+}
+#btnBlue{
+    background:rgb(43, 15, 225);
+    border-radius: 5px;
+    border-color:rgb(43, 15, 225);
+    color: white;
+}
+
+.buttons{
+    justify-content: center;
+    display: flex;
+}
